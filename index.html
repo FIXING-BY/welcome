@@ -17,7 +17,6 @@
             color: #fff;
             font-family: 'Inter', sans-serif;
         }
-
         .container {
             position: relative;
             text-align: center;
@@ -32,18 +31,16 @@
             transform: translate(-50%, -50%);
             font-size: clamp(5rem, 15vw, 12rem);
             font-family: 'Ms Madi', cursive;
-            /* Merhaba belirir, bekler ve aşağı düşer */
-            animation: hello-exit 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            /* 2 saniye gecikme eklendi */
+            animation: hello-exit 4s cubic-bezier(0.4, 0, 0.2, 1) 2s forwards;
+            opacity: 0;
         }
-
         .text-overlay {
             position: relative;
             display: inline-block;
             white-space: nowrap;
             text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
         }
-
-        /* Senin istediğin o özel yazılma maskesi */
         .text-overlay::after {
             content: "";
             position: absolute;
@@ -52,7 +49,8 @@
             width: 100%;
             height: 100%;
             background-color: #000;
-            animation: write-once 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            /* 2 saniye gecikme eklendi */
+            animation: write-once 2.5s cubic-bezier(0.4, 0, 0.2, 1) 2s forwards;
         }
 
         /* MARKA BÖLÜMÜ (Qono Browser) */
@@ -62,65 +60,66 @@
             letter-spacing: -1px;
             opacity: 0;
             transform: translateY(30px);
-            /* Merhaba düştükten sonra başlar */
-            animation: brand-stay 1.2s ease-out 3.8s forwards;
+            /* 2 saniye gecikme eklendi: 3.8s + 2s = 5.8s */
+            animation: brand-stay 1.2s ease-out 5.8s forwards;
         }
-
         .brand span {
             font-weight: 300;
             color: #aaa;
         }
 
-        /* --- ANIMASYONLAR --- */
+        /* SEKME KAPAT METNİ */
+        .close-hint {
+            margin-top: 32px;
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: #555;
+            letter-spacing: 0.08em;
+            opacity: 0;
+            cursor: pointer;
+            transition: color 0.3s;
+            /* 2 saniye gecikme eklendi: 4.5s + 2s = 6.5s */
+            animation: brand-stay 1s ease-out 6.5s forwards;
+            user-select: none;
+        }
+        .close-hint:hover {
+            color: #aaa;
+        }
 
-        /* Maske açılış animasyonu (Sadece bir kez) */
+        /* --- ANIMASYONLAR --- */
         @keyframes write-once {
-            0% { left: 0; width: 100%; }
+            0%   { left: 0; width: 100%; }
             100% { left: 100%; width: 0%; }
         }
 
-        /* Merhaba'nın aşağı düşerek çıkışı */
         @keyframes hello-exit {
-            0% { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
-            15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0px); }
+            0%   { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
+            15%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            80%  { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0px); }
             100% { opacity: 0; transform: translate(-50%, 30%) scale(1); filter: blur(10px); }
         }
 
-        /* Qono Browser'ın gelişi ve sabit kalışı */
         @keyframes brand-stay {
-            0% { opacity: 0; transform: translateY(30px); }
+            0%   { opacity: 0; transform: translateY(30px); }
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* Başlat butonu - Uyumlu hale getirmek için eklendi */
-        .start-btn {
-            margin-top: 40px;
-            padding: 12px 30px;
-            background: #fff;
-            color: #000;
-            border: none;
-            border-radius: 100px;
-            font-weight: 600;
-            cursor: pointer;
-            opacity: 0;
-            animation: brand-stay 1s ease-out 4.5s forwards;
-            transition: transform 0.3s;
-            font-family: 'Inter', sans-serif;
+        /* Reduced motion desteği */
+        @media (prefers-reduced-motion: reduce) {
+            .hello-wrapper, .text-overlay::after, .brand, .close-hint {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0.01ms !important;
+            }
         }
-        .start-btn:hover { transform: scale(1.1); }
     </style>
 </head>
 <body>
-
     <div class="container">
         <div class="hello-wrapper">
             <span class="text-overlay">Merhaba</span>
         </div>
-
         <div class="brand">Qono <span>Browser</span></div>
-        <button class="start-btn" onclick="window.close()">Başlayalım</button>
+        <p class="close-hint" onclick="window.close()">Başlamak için sekmeyi kapat</p>
     </div>
-
 </body>
 </html>
